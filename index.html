@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circuvia — IoT & Electronics Simulation Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">C</div><div><b>Circuvia</b><small>IoT & Electronics Simulation Studio</small></div></div>
+  <div class="actions"><button id="newBtn">＋ New</button><button id="saveBtn">Save</button><button id="loadBtn">Load</button><button id="runBtn" class="run">▶ Run</button></div>
+</header>
+
+<div class="layout">
+  <aside class="library">
+    <div class="title">COMPONENT LIBRARY</div>
+    <input id="search" placeholder="Search components...">
+    <div id="library"></div>
+  </aside>
+
+  <section class="work">
+    <div class="bar"><span>PROJECT: <b>Circuit 01</b></span><span id="status">● STOPPED</span></div>
+    <div id="canvas" class="canvas">
+      <svg id="wires"></svg>
+      <div id="emptyHint" class="emptyHint">Drag components from the library here</div>
+    </div>
+  </section>
+
+  <aside class="inspector">
+    <div class="title">INSPECTOR</div>
+    <div id="inspectorBody" class="inspectorBody">Select a component to see its pins and properties.</div>
+    <div class="title codeTitle">CODE</div>
+    <textarea id="code">void setup() {
+  pinMode(2, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(2, HIGH);
+  delay(1000);
+  digitalWrite(2, LOW);
+  delay(1000);
+}</textarea>
+    <button id="compile" class="compile">Compile & Simulate</button>
+    <div class="title">CONSOLE</div>
+    <div id="console" class="console">Circuvia component engine ready.</div>
+  </aside>
+</div>
+
+<footer>© 2026 Vineet Sharma • Circuvia™ • All Rights Reserved</footer>
+<script src="components.js"></script>
+<script src="svg-symbols.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
